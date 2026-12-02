@@ -20,7 +20,7 @@
 
 ---
 
-`evan-skills` is a reusable coding-workflow skill pack organized around a `PLAN.md` state machine—turning complex engineering tasks into a disciplined pipeline of **read-only investigation, optional cross-model second opinions, single-threaded staged execution, bounded code review, and clean branch wrap-up**.
+`evan-skills` is a reusable coding-workflow skill pack organized around a `PLAN.md` state machine—turning complex engineering tasks into a disciplined pipeline of **read-only investigation, optional cross-model second opinions, single-writer staged execution, batched verification, bounded code review, and clean branch wrap-up**.
 
 ## Contents
 
@@ -37,8 +37,8 @@
 
 ## 1. Workflow Philosophy
 
-1. **Plan without editing source.** `evan-plan` checks the freshest verifiable Git baseline and investigates root causes or downstream effects. For standard tasks, decide on a second opinion, branch strategy, and permission for relay threads together. A single stage touching at most three files and no cross-module contracts needs only the branch decision. Protected branches default to a separate branch.
-2. **Hand off one plan.** The frozen plan stays outside Git at `~/.t3/plans/<owner__repo>/<slug>/PLAN.md`. A local pointer lets each checkout find it again. Once asked to start, `evan-build` checks scope, reruns tests, reviews each stage and records the actual local commit using project conventions.
+1. **Plan without editing source.** `evan-plan` checks the freshest verifiable Git baseline and investigates root causes or downstream effects. For standard tasks, decide on a second opinion, branch strategy, and permission for relay threads together. A single stage touching at most three files and no cross-module contracts needs only the branch decision. Protected branches, and any branch whose protection cannot be confirmed, default to a separate branch. Acceptance criteria are written as concrete "given → expect" examples that implementation checks off.
+2. **Hand off one plan.** The frozen plan stays outside Git at `~/.t3/plans/<owner__repo>/<slug>/PLAN.md`. A local pointer lets each checkout find it again. Once asked to start, `evan-build` writes as a single main agent: it checks scope per stage, then runs verification and review against the same revision for each batch and records the actual local commit using project conventions.
 3. **Revise without starting over.** If a contract or acceptance criterion changes, switch to `REVISING`. Keep completed stages, revise the affected work, and return to `FROZEN` only after confirmation. Handle PR feedback or CI failures as a follow-up stage.
 4. **Local completion is not publication.** Refresh the target, check for conflicts, offer local CI, and prepare a PR summary. You decide separately whether to push, create or update a PR, or merge it.
 
@@ -121,8 +121,8 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 
 | Skill | Status | Purpose | Typical Triggers | Details |
 |---|---|---|---|---|
-| [`evan-plan`](skills/evan-plan/README_EN.md) | `Stable` | Inspect Git baseline & code entry points, draft `PLAN.md`, and optionally reconcile a cross-model Plan B, and revise it after freezing | `evan-plan`, plan first, staged plan | [Details](skills/evan-plan/README_EN.md) |
-| [`evan-build`](skills/evan-build/README_EN.md) | `Stable` | Implement `FROZEN` plans stage by stage with hard verification, OCR review, convention-following commits, authorized thread handoffs, and PR review-feedback fixes | `evan-build`, execute stage N | [Details](skills/evan-build/README_EN.md) |
+| [`evan-plan`](skills/evan-plan/README_EN.md) | `Stable` | Inspect Git baseline & code entry points, draft a staged `PLAN.md` with concrete acceptance examples, optionally reconcile a cross-model Plan B, and revise it after freezing | `evan-plan`, plan first, staged plan | [Details](skills/evan-plan/README_EN.md) |
+| [`evan-build`](skills/evan-build/README_EN.md) | `Stable` | Implement `FROZEN` plans with a single writing agent, batched verification, OCR review, convention-following commits, authorized thread handoffs, and PR review-feedback fixes | `evan-build`, execute stage N | [Details](skills/evan-build/README_EN.md) |
 
 ## 5. Runtime Dependencies and Environment Adaptation
 
