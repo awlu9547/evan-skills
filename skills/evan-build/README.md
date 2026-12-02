@@ -1,6 +1,6 @@
 # `evan-build` Skill
 
-[中文说明](README.md)
+[中文说明](README_ZH.md)
 
 `evan-build` executes `FROZEN` out-of-repo `PLAN.md` plans continuously across stages with a single writing agent—handling worktree creation, strict strong-relevance diff checks, end-of-batch verification, bounded Open Code Review, business-only commits that follow the project's convention, 5-line handoff snapshots back to `PLAN.md`, authorized T3-first thread handoffs, PR-ready branch closure, and PR review-feedback fixes.
 
@@ -51,4 +51,4 @@
 
 ## Related Skills
 
-- [`evan-plan`](../evan-plan/README_EN.md): Produces and freezes the staged `PLAN.md` before building begins.
+- [`evan-plan`](../evan-plan/README.md): Produces and freezes the staged `PLAN.md` before building begins.

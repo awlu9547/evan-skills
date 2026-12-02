@@ -6,7 +6,7 @@
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href="#3-安装"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20Pi-111827"></a>
     <a href="#4-技能索引"><img alt="Skills" src="https://img.shields.io/badge/skills-2-0ea5e9"></a>
-    <a href="README_EN.md"><img alt="Language" src="https://img.shields.io/badge/language-%E4%B8%AD%E6%96%87%20%7C%20English-1f6feb"></a>
+    <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-%E4%B8%AD%E6%96%87%20%7C%20English-1f6feb"></a>
   </p>
   <p>
     <a href="#2-快速开始">快速开始</a>
@@ -14,7 +14,7 @@
     · <a href="#4-技能索引">技能索引</a>
     · <a href="#5-运行依赖与环境适配">环境适配</a>
     · <a href="#6-开源协议">MIT 协议</a>
-    · <a href="README_EN.md">English</a>
+    · <a href="README.md">English</a>
   </p>
 </div>
 
@@ -121,8 +121,8 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 
 | 技能 | 状态 | 一句话用途 | 典型触发词 | 详情 |
 |---|---|---|---|---|
-| [`evan-plan`](skills/evan-plan/README.md) | `Stable` | 调研 Git 基准与代码入口，生成含具体验收例子的分阶段 `PLAN.md`，按需双模型论证并支持冻结后修订 | `evan-plan`、出方案、先 plan | [详情](skills/evan-plan/README.md) |
-| [`evan-build`](skills/evan-build/README.md) | `Stable` | 按 `FROZEN` 计划由主 agent 写入、按批验证、执行 OCR 审查、按项目规范提交、授权后接力收口并处理 PR 评审反馈 | `evan-build`、执行第 N 阶段 | [详情](skills/evan-build/README.md) |
+| [`evan-plan`](skills/evan-plan/README_ZH.md) | `Stable` | 调研 Git 基准与代码入口，生成含具体验收例子的分阶段 `PLAN.md`，按需双模型论证并支持冻结后修订 | `evan-plan`、出方案、先 plan | [详情](skills/evan-plan/README_ZH.md) |
+| [`evan-build`](skills/evan-build/README_ZH.md) | `Stable` | 按 `FROZEN` 计划由主 agent 写入、按批验证、执行 OCR 审查、按项目规范提交、授权后接力收口并处理 PR 评审反馈 | `evan-build`、执行第 N 阶段 | [详情](skills/evan-build/README_ZH.md) |
 
 ## 5. 运行依赖与环境适配
 

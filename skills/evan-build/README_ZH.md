@@ -1,6 +1,6 @@
 # `evan-build` 技能
 
-[English](README_EN.md)
+[English](README.md)
 
 `evan-build` 用于严格按照已定稿冻结（`状态: FROZEN`）的仓库外 `PLAN.md` 连续实施开发阶段，由主 agent 写入并完成 worktree 自动落地、强相关 Diff 复核、按批验证与回归、受控 Open Code Review、按项目规范提交、5 行交接快照回写、授权后的 T3 优先跨线程接力、最终 PR 收口及 PR 评审反馈修复。
 
@@ -51,4 +51,4 @@
 
 ## 相关技能
 
-- [`evan-plan`](../evan-plan/README.md)：在实施前完成代码调研、双方案论证与计划冻结。
+- [`evan-plan`](../evan-plan/README_ZH.md)：在实施前完成代码调研、双方案论证与计划冻结。

@@ -1,6 +1,6 @@
 # `evan-plan` Skill
 
-[中文说明](README.md)
+[中文说明](README_ZH.md)
 
 `evan-plan` creates enterprise-grade staged plans for bug fixes, new features, or optimizations in existing Git repositories—combining read-only investigation, a pre-plan decision gate (Plan B model selection & worktree strategy), first-principles or higher-order impact analysis, and out-of-repo `PLAN.md` freezing ready for PR delivery.
 
@@ -48,4 +48,4 @@
 
 ## Related Skills
 
-- [`evan-build`](../evan-build/README_EN.md): Executes a `FROZEN` `PLAN.md` stage by stage with testing, Open Code Review, and clean commits.
+- [`evan-build`](../evan-build/README.md): Executes a `FROZEN` `PLAN.md` stage by stage with testing, Open Code Review, and clean commits.

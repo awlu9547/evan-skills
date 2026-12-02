@@ -1,6 +1,6 @@
 # `evan-plan` 技能
 
-[English](README_EN.md)
+[English](README.md)
 
 `evan-plan` 用于为现有 Git 项目的 Bug 修复、功能新增或优化制定企业级分阶段开发计划，强调先只读调研代码与 Git 基准、通过前置确认门由用户决定是否开启方案 B 与新建 worktree 分支、收敛强相关最小改动范围，并在合并定稿后清理草稿、冻结为仓库外长期留存的 `PLAN.md`。
 
@@ -48,4 +48,4 @@
 
 ## 相关技能
 
-- [`evan-build`](../evan-build/README.md)：按已定稿（`FROZEN`）的 `PLAN.md` 分阶段实施、验证、审查与提交。
+- [`evan-build`](../evan-build/README_ZH.md)：按已定稿（`FROZEN`）的 `PLAN.md` 分阶段实施、验证、审查与提交。

@@ -6,7 +6,7 @@
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
     <a href="#3-installation"><img alt="Install" src="https://img.shields.io/badge/install-Claude%20Code%20%7C%20Codex%20%7C%20Pi-111827"></a>
     <a href="#4-skills-index"><img alt="Skills" src="https://img.shields.io/badge/skills-2-0ea5e9"></a>
-    <a href="README.md"><img alt="Language" src="https://img.shields.io/badge/language-%E4%B8%AD%E6%96%87%20%7C%20English-1f6feb"></a>
+    <a href="README_ZH.md"><img alt="Language" src="https://img.shields.io/badge/language-%E4%B8%AD%E6%96%87%20%7C%20English-1f6feb"></a>
   </p>
   <p>
     <a href="#2-quick-start">Quick Start</a>
@@ -14,7 +14,7 @@
     · <a href="#4-skills-index">Skills Index</a>
     · <a href="#5-runtime-dependencies-and-environment-adaptation">Environment</a>
     · <a href="#6-license">MIT License</a>
-    · <a href="README.md">中文说明</a>
+    · <a href="README_ZH.md">中文说明</a>
   </p>
 </div>
 
@@ -121,8 +121,8 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 
 | Skill | Status | Purpose | Typical Triggers | Details |
 |---|---|---|---|---|
-| [`evan-plan`](skills/evan-plan/README_EN.md) | `Stable` | Inspect Git baseline & code entry points, draft a staged `PLAN.md` with concrete acceptance examples, optionally reconcile a cross-model Plan B, and revise it after freezing | `evan-plan`, plan first, staged plan | [Details](skills/evan-plan/README_EN.md) |
-| [`evan-build`](skills/evan-build/README_EN.md) | `Stable` | Implement `FROZEN` plans with a single writing agent, batched verification, OCR review, convention-following commits, authorized thread handoffs, and PR review-feedback fixes | `evan-build`, execute stage N | [Details](skills/evan-build/README_EN.md) |
+| [`evan-plan`](skills/evan-plan/README.md) | `Stable` | Inspect Git baseline & code entry points, draft a staged `PLAN.md` with concrete acceptance examples, optionally reconcile a cross-model Plan B, and revise it after freezing | `evan-plan`, plan first, staged plan | [Details](skills/evan-plan/README.md) |
+| [`evan-build`](skills/evan-build/README.md) | `Stable` | Implement `FROZEN` plans with a single writing agent, batched verification, OCR review, convention-following commits, authorized thread handoffs, and PR review-feedback fixes | `evan-build`, execute stage N | [Details](skills/evan-build/README.md) |
 
 ## 5. Runtime Dependencies and Environment Adaptation
 
