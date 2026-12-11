@@ -37,7 +37,7 @@
 
 ## 1. 工作流理念
 
-1. **先定方案，不动代码。** `evan-plan` 从最新可核实的 Git 基准出发，查清根因或跨模块影响。标准任务一次确认是否需要第二方案、在哪个分支做、是否允许开新线程；单阶段、不超过 3 个文件且不改跨模块契约的小任务只问分支策略。受保护分支、以及保护状态查不清的分支，都默认另开分支。验收要求写成「什么情况 → 应看到什么」的具体例子，实施时照着核对。
+1. **先定方案，不动代码。** `evan-plan` 从最新可核实的 Git 基准出发，查清根因或跨模块影响。标准任务一次确认是否需要第二方案、在哪个分支做、是否允许子 agent 阶段接力；单阶段、不超过 3 个文件且不改跨模块契约的小任务只问分支策略。受保护分支、以及保护状态查不清的分支，都默认另开分支。验收要求写成「什么情况 → 应看到什么」的具体例子，实施时照着核对。
 2. **按同一份计划交接。** 冻结的计划留在 `~/.t3/plans/<owner__repo>/<slug>/PLAN.md`，不进 Git。每个工作区可以通过本地指针找回它。收到开工指令后，`evan-build` 由主 agent 写入：按阶段检查差异，每批改完在同一版代码上同时跑验证和审查，按项目规范本地提交并记下真实提交号。
 3. **中途改需求，不推倒重来。** 需要改契约或验收时转 `REVISING`，保留已完成阶段，只改受影响部分，经你确认再恢复 `FROZEN`。PR 评审或 CI 失败按追加阶段修复。
 4. **本地完成不等于已经发布。** 收口先刷新目标分支、预检冲突、提议本地 CI，并给出 PR 摘要。是否 push、创建或更新 PR、合并 PR，逐项由你决定。
@@ -122,7 +122,7 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 | 技能 | 状态 | 一句话用途 | 典型触发词 | 详情 |
 |---|---|---|---|---|
 | [`evan-plan`](skills/evan-plan/README_ZH.md) | `Stable` | 调研 Git 基准与代码入口，生成含具体验收例子的分阶段 `PLAN.md`，按需双模型论证并支持冻结后修订 | `evan-plan`、出方案、先 plan | [详情](skills/evan-plan/README_ZH.md) |
-| [`evan-build`](skills/evan-build/README_ZH.md) | `Stable` | 按 `FROZEN` 计划由主 agent 写入、按批验证、执行 OCR 审查、按项目规范提交、授权后接力收口并处理 PR 评审反馈 | `evan-build`、执行第 N 阶段 | [详情](skills/evan-build/README_ZH.md) |
+| [`evan-build`](skills/evan-build/README_ZH.md) | `Stable` | 按 `FROZEN` 计划由主 agent 写入、按批验证、执行 OCR 审查、按项目规范提交、授权后子 agent 阶段接力收口并处理 PR 评审反馈 | `evan-build`、执行第 N 阶段 | [详情](skills/evan-build/README_ZH.md) |
 
 ## 5. 运行依赖与环境适配
 
@@ -132,7 +132,7 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 |---|---|---|
 | 跨模型并行生成 `PLAN_B.md` | T3 Code 编排工具（先 `orchestrator_capabilities` 列出可用模型，由用户选定后 `delegate_task`） | 由用户二选一：直接转单方案，或生成 `HANDOFF_SECOND_OPINION.md` 交外部模型 |
 | 阶段提交前代码审查 | `open-code-review`（本机 `ocr` CLI） | 自动降级为 `open-code-review-delegate`（复用宿主模型审查）；两者均不可用则记录阻塞 |
-| 跨阶段抗上下文腐烂换线程 | 经明确授权的 T3 Code 线程接力（`t3_worktree_status`、`t3_thread_launch`） | 输出极简接力提示词（含 `PLAN.md`、worktree 与哈希），由用户开新会话粘贴继续 |
+| 跨阶段抗上下文腐烂接力 | 经明确授权的子 agent 阶段接力（同线程内 `delegate_task`，`mode: "wait"` + `isolation: "shared"` 连续推进） | 按单线程模式继续，或停下汇报并依据 `PLAN.md` 的 5 行交接快照由用户续跑 |
 
 ## 6. 开源协议
 

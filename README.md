@@ -37,7 +37,7 @@
 
 ## 1. Workflow Philosophy
 
-1. **Plan without editing source.** `evan-plan` checks the freshest verifiable Git baseline and investigates root causes or downstream effects. For standard tasks, decide on a second opinion, branch strategy, and permission for relay threads together. A single stage touching at most three files and no cross-module contracts needs only the branch decision. Protected branches, and any branch whose protection cannot be confirmed, default to a separate branch. Acceptance criteria are written as concrete "given → expect" examples that implementation checks off.
+1. **Plan without editing source.** `evan-plan` checks the freshest verifiable Git baseline and investigates root causes or downstream effects. For standard tasks, decide on a second opinion, branch strategy, and permission for per-stage sub-agent relay together. A single stage touching at most three files and no cross-module contracts needs only the branch decision. Protected branches, and any branch whose protection cannot be confirmed, default to a separate branch. Acceptance criteria are written as concrete "given → expect" examples that implementation checks off.
 2. **Hand off one plan.** The frozen plan stays outside Git at `~/.t3/plans/<owner__repo>/<slug>/PLAN.md`. A local pointer lets each checkout find it again. Once asked to start, `evan-build` writes as a single main agent: it checks scope per stage, then runs verification and review against the same revision for each batch and records the actual local commit using project conventions.
 3. **Revise without starting over.** If a contract or acceptance criterion changes, switch to `REVISING`. Keep completed stages, revise the affected work, and return to `FROZEN` only after confirmation. Handle PR feedback or CI failures as a follow-up stage.
 4. **Local completion is not publication.** Refresh the target, check for conflicts, offer local CI, and prepare a PR summary. You decide separately whether to push, create or update a PR, or merge it.
@@ -122,7 +122,7 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 | Skill | Status | Purpose | Typical Triggers | Details |
 |---|---|---|---|---|
 | [`evan-plan`](skills/evan-plan/README.md) | `Stable` | Inspect Git baseline & code entry points, draft a staged `PLAN.md` with concrete acceptance examples, optionally reconcile a cross-model Plan B, and revise it after freezing | `evan-plan`, plan first, staged plan | [Details](skills/evan-plan/README.md) |
-| [`evan-build`](skills/evan-build/README.md) | `Stable` | Implement `FROZEN` plans with a single writing agent, batched verification, OCR review, convention-following commits, authorized thread handoffs, and PR review-feedback fixes | `evan-build`, execute stage N | [Details](skills/evan-build/README.md) |
+| [`evan-build`](skills/evan-build/README.md) | `Stable` | Implement `FROZEN` plans with a single writing agent, batched verification, OCR review, convention-following commits, authorized per-stage sub-agent handoffs, and PR review-feedback fixes | `evan-build`, execute stage N | [Details](skills/evan-build/README.md) |
 
 ## 5. Runtime Dependencies and Environment Adaptation
 
@@ -132,7 +132,7 @@ The core planning, implementation, verification, and Git commit workflows work *
 |---|---|---|
 | Cross-model `PLAN_B.md` generation | T3 Code orchestration (`orchestrator_capabilities` to list accessible models, user selects, `delegate_task`) | Offers a choice between single-plan mode or generating `HANDOFF_SECOND_OPINION.md` |
 | Pre-commit stage code review | `open-code-review` (`ocr` CLI) | Falls back to `open-code-review-delegate` (host-model review); stops if neither reviewer is available |
-| Cross-stage fresh-thread handoff | Explicitly authorized T3 Code thread relay ( `t3_worktree_status`, `t3_thread_launch`) | Outputs a compact copy-ready handoff prompt with `PLAN.md`, worktree path, and commit SHA |
+| Cross-stage context-fresh handoff | Explicitly authorized per-stage sub-agent relay (`delegate_task` with `mode: "wait"`, `isolation: "shared"` in the same thread) | Continues in single-thread mode or pauses to report with the 5-line handoff snapshot in `PLAN.md` |
 
 ## 6. License
 
