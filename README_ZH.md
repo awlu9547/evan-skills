@@ -20,7 +20,7 @@
 
 ---
 
-`evan-skills` 收录了一套围绕 `PLAN.md` 状态机组织的可复用编程工作流技能，将复杂开发任务拆解为**先只读规划、按需双模型交叉核实、再由主 agent 单线程分阶段交付与审查收口**的标准流水线。
+用两项技能把需求变成可验收的本地提交。**`evan-plan` 负责查证和制定计划，`evan-build` 只执行你授权的阶段。** 两者通过仓库外的 `PLAN.md` 交接，确认计划不等于授权开工。
 
 ## 目录
 
@@ -37,10 +37,11 @@
 
 ## 1. 工作流理念
 
-1. **先定方案，不动代码。** `evan-plan` 从最新可核实的 Git 基准出发，查清根因或跨模块影响。标准任务一次确认是否需要第二方案、在哪个分支做、是否允许子 agent 阶段接力；单阶段、不超过 3 个文件且不改跨模块契约的小任务只问分支策略。受保护分支、以及保护状态查不清的分支，都默认另开分支。验收要求写成「什么情况 → 应看到什么」的具体例子，实施时照着核对。
-2. **按同一份计划交接。** 冻结的计划留在 `~/.t3/plans/<owner__repo>/<slug>/PLAN.md`，不进 Git。每个工作区可以通过本地指针找回它。收到开工指令后，`evan-build` 由主 agent 写入：按阶段检查差异，每批改完在同一版代码上同时跑验证和审查，按项目规范本地提交并记下真实提交号。
-3. **中途改需求，不推倒重来。** 需要改契约或验收时转 `REVISING`，保留已完成阶段，只改受影响部分，经你确认再恢复 `FROZEN`。PR 评审或 CI 失败按追加阶段修复。
-4. **本地完成不等于已经发布。** 收口先刷新目标分支、预检冲突、提议本地 CI，并给出 PR 摘要。是否 push、创建或更新 PR、合并 PR，逐项由你决定。
+1. **先查证，再提问。** 核对 Git 基准、实际调用链和测试缺口，在已有权限内按需并行调研。只问会影响方案的未决事项，一次一问并给出推荐。默认只出一版；有明显取舍或你主动要求时，才考虑经授权的[独立方案 B](skills/evan-plan/references/second-opinion.md)。
+2. **按任务写计划。** [自适应模板](skills/evan-plan/references/plan-template.md)不按文件数分档。每阶段写明范围、风险和可观察的验收例子，例如“数值为 0 → 显示 0；数据缺失 → 显示 —”。确认后从 `DRAFT` 转为 `FROZEN`，另行授权开工。
+3. **分开决定何时停、谁来做。** 选择逐阶段确认或连续执行，再选择单线程或授权接力。每阶段只有一个写入负责人，完成验证、审查和本地提交后回写提交号与交接快照。接力时由主 Agent 核验结果。
+4. **按风险审查。** 每阶段都做必要验证和针对性自查，高风险阶段另做 Open Code Review（OCR）。最终交付前审查完整分支；只有基准、完整差异和验收范围均相同，且已有完整 OCR 证据、无未解决阻塞项时才复用。多次局部审查不能拼成整分支审查。
+5. **保留历史，单独授权发布。** 范围、契约或验收变化时转入 [`REVISING`](skills/evan-plan/references/revision-protocol.md)，只修订受影响部分，确认后重新冻结。新增阶段不继承原授权。同步、推送、PR 操作和清理需分别确认。
 
 ## 2. 快速开始
 
@@ -48,13 +49,14 @@
 
 | 想做什么 | 直接这样说 |
 |---|---|
-| 调研现状并制定企业级计划 | `使用 evan-plan 调研这个问题，评估后询问我是否开方案 B 及分支策略，不要改业务代码。` |
-| 跑双模型对比并汇总定稿 | `用 evan-plan 规划这个需求，列出当前可用的异构模型让我选一个跑方案 B，汇总后删掉草稿。` |
-| 按已定稿计划连续跑完全部阶段 | `使用 evan-build，按 ~/.t3/plans/<owner__repo>/<slug>/PLAN.md 开始连续实施并完成 PR 前收口。` |
-| 每阶段跑完先停下汇报 | `使用 evan-build，按 ~/.t3/plans/<owner__repo>/<slug>/PLAN.md 执行，每阶段跑完结束跟我汇报。` |
-| 实施中遇阻塞或需求变化，修订计划 | `使用 evan-plan 修订 ~/.t3/plans/<owner__repo>/<slug>/PLAN.md：<阻塞原因或新需求>，已完成阶段不要改，只重做受影响部分。` |
-| 提 PR 后按评审意见修复 | `使用 evan-build，按 ~/.t3/plans/<owner__repo>/<slug>/PLAN.md 处理这批 PR 评审意见，只本地提交，是否推送我来决定。` |
-| 中断后从交接快照续跑 | `使用 evan-build，核对 ~/.t3/plans/<owner__repo>/<slug>/PLAN.md 的阶段状态与交接快照，继续剩余阶段。` |
+| 只读调研 | `用 evan-plan 查明为什么零值显示为空，只在对话里给方案，不写文件。` |
+| 制定计划 | `用 evan-plan 制定修复计划，保留现有接口。需要我决定时一次问一个问题。` |
+| 对比两版方案 | `用 evan-plan 列出方案 B 可用的模型，等我选定后再独立出稿并对比证据。` |
+| 执行一个阶段 | `用 evan-build 执行已冻结计划的第 2 阶段，本地提交后停下汇报。` |
+| 连续执行 | `用 evan-build 单线程完成已冻结计划的全部阶段和最终验收，不推送。` |
+| 修订计划 | `用 evan-plan 增加离线场景的验收要求，保留已完成阶段和提交记录。` |
+| 中断后继续 | `用 evan-build 核对工作区、HEAD 和交接快照，继续下一个已授权阶段。` |
+| 处理 PR 反馈 | `用 evan-build 核实这批评审意见，先给修复建议，不回复评论或推送。` |
 
 ## 3. 安装
 
@@ -121,18 +123,20 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 
 | 技能 | 状态 | 一句话用途 | 典型触发词 | 详情 |
 |---|---|---|---|---|
-| [`evan-plan`](skills/evan-plan/README_ZH.md) | `Stable` | 调研 Git 基准与代码入口，生成含具体验收例子的分阶段 `PLAN.md`，按需双模型论证并支持冻结后修订 | `evan-plan`、出方案、先 plan | [详情](skills/evan-plan/README_ZH.md) |
-| [`evan-build`](skills/evan-build/README_ZH.md) | `Stable` | 按 `FROZEN` 计划由主 agent 写入、按批验证、执行 OCR 审查、按项目规范提交、授权后子 agent 阶段接力收口并处理 PR 评审反馈 | `evan-build`、执行第 N 阶段 | [详情](skills/evan-build/README_ZH.md) |
+| [`evan-plan`](skills/evan-plan/README_ZH.md) | `Stable` | 查证需求，制定、冻结或修订计划 | 出方案、修订计划 | [计划模板](skills/evan-plan/references/plan-template.md) |
+| [`evan-build`](skills/evan-build/README_ZH.md) | `Stable` | 按授权实施、验证、审查与本地提交 | 执行第 N 阶段、继续开发 | [验证与审查](skills/evan-build/references/build-checklists.md) |
 
 ## 5. 运行依赖与环境适配
 
-两个技能的核心规划、编码、验证与 Git 提交流程**不依赖特定 IDE 即可开箱使用**；部分增强能力会根据你的本地环境自动启用或优雅降级：
+需要 Git、能读取技能目录的 Agent 和项目所需的验证工具。技能引用的本机共享规则 `~/.agents/instructions/CORE.md` 不随仓库分发。若没有该文件，请明确仓库外的计划路径及分支、工作区和审批约定。严格只读时不刷新远端、不写计划或指针。
 
-| 增强能力 | 默认使用工具 | 无对应工具时的降级方式 |
+| 场景 | 使用条件 | 条件不满足时 |
 |---|---|---|
-| 跨模型并行生成 `PLAN_B.md` | T3 Code 编排工具（先 `orchestrator_capabilities` 列出可用模型，由用户选定后 `delegate_task`） | 由用户二选一：直接转单方案，或生成 `HANDOFF_SECOND_OPINION.md` 交外部模型 |
-| 阶段提交前代码审查 | `open-code-review`（本机 `ocr` CLI） | 自动降级为 `open-code-review-delegate`（复用宿主模型审查）；两者均不可用则记录阻塞 |
-| 跨阶段抗上下文腐烂接力 | 经明确授权的子 agent 阶段接力（同线程内 `delegate_task`，`mode: "wait"` + `isolation: "shared"` 连续推进） | 按单线程模式继续，或停下汇报并依据 `PLAN.md` 的 5 行交接快照由用户续跑 |
+| 读取已有计划 | 指定绝对路径，或使用工作区的 `evan-plan-ref` 指针 | 按实际宿主查找；无法唯一定位就询问。旧计划无需转换，缺失授权不推断为同意 |
+| 独立方案 B | 用户同意且宿主支持跨模型派发 | 由你选择单方案或生成交接材料，不自动外发 |
+| [阶段接力](skills/evan-build/references/handoff-protocol.md) | 授权覆盖本阶段，宿主支持指定工作区、独占写入和结果回传 | 仅已授权接力且确认未启动、计划允许降级、工作区安全、主 Agent 有实施权限时才自动改为单线程；状态不明先暂停核实 |
+| [必需的 OCR](skills/evan-build/references/build-checklists.md) | `open-code-review` 使用本机 `ocr` CLI 和已配置的模型 | 原生审查不可用时尝试 `open-code-review-delegate`（仍需 CLI）；必要覆盖不完整则标记阻塞 |
+| [最终验收与 PR 反馈](skills/evan-build/references/pr-workflow.md) | 核对目标分支、冲突和必要检查，区分本地完成与已发布 | 未核实的项目明确标注；本地 CI 不替代远端必需检查 |
 
 ## 6. 开源协议
 

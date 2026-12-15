@@ -20,7 +20,7 @@
 
 ---
 
-`evan-skills` is a reusable coding-workflow skill pack organized around a `PLAN.md` state machine—turning complex engineering tasks into a disciplined pipeline of **read-only investigation, optional cross-model second opinions, single-writer staged execution, batched verification, bounded code review, and clean branch wrap-up**.
+Turn a request into verified local commits with two skills. **`evan-plan` investigates and drafts a plan. `evan-build` implements only the stages you authorize.** They share a `PLAN.md` outside the repository. Approving the plan does not start implementation.
 
 ## Contents
 
@@ -37,10 +37,11 @@
 
 ## 1. Workflow Philosophy
 
-1. **Plan without editing source.** `evan-plan` checks the freshest verifiable Git baseline and investigates root causes or downstream effects. For standard tasks, decide on a second opinion, branch strategy, and permission for per-stage sub-agent relay together. A single stage touching at most three files and no cross-module contracts needs only the branch decision. Protected branches, and any branch whose protection cannot be confirmed, default to a separate branch. Acceptance criteria are written as concrete "given → expect" examples that implementation checks off.
-2. **Hand off one plan.** The frozen plan stays outside Git at `~/.t3/plans/<owner__repo>/<slug>/PLAN.md`. A local pointer lets each checkout find it again. Once asked to start, `evan-build` writes as a single main agent: it checks scope per stage, then runs verification and review against the same revision for each batch and records the actual local commit using project conventions.
-3. **Revise without starting over.** If a contract or acceptance criterion changes, switch to `REVISING`. Keep completed stages, revise the affected work, and return to `FROZEN` only after confirmation. Handle PR feedback or CI failures as a follow-up stage.
-4. **Local completion is not publication.** Refresh the target, check for conflicts, offer local CI, and prepare a PR summary. You decide separately whether to push, create or update a PR, or merge it.
+1. **Investigate before asking.** Check the Git baseline, trace callers and identify gaps in existing tests. Parallelize read-only investigation when useful and permitted. Ask one unresolved question at a time and recommend an answer. Start with one proposal. Consider an [independent second opinion](skills/evan-plan/references/second-opinion.md) on request or for significant trade-offs, and get approval before invoking another model.
+2. **Fit the plan to the task.** The [adaptive template](skills/evan-plan/references/plan-template.md) has no file-count tiers. Define scope, risks and observable acceptance examples for each stage: “Zero → show 0; missing data → show —.” Approval moves the plan from `DRAFT` to `FROZEN`. Starting work requires separate authorization.
+3. **Decide when to pause and who writes.** Choose stage checkpoints or continuous execution independently of single-thread execution or authorized handoffs. Each stage has one writer who verifies, reviews, commits locally and records the commit and handoff snapshot. The parent agent verifies each handoff.
+4. **Review by risk.** Every stage gets required validation and focused self-review. High-risk stages also get Open Code Review (OCR). Review the full branch before delivery. Reuse a complete, documented OCR review only if the baseline, entire diff and acceptance scope match and no blockers remain. Separate stage reviews cannot substitute for an integration review.
+5. **Preserve history and authorize publication separately.** If scope, contracts or acceptance criteria change, enter [`REVISING`](skills/evan-plan/references/revision-protocol.md). Revise only affected work and confirm before freezing again. Added stages need new authorization. Confirm synchronization, pushes, PR actions and cleanup separately.
 
 ## 2. Quick Start
 
@@ -48,13 +49,14 @@ Once installed, mention the skill explicitly or describe your task naturally. Co
 
 | What You Want | Prompt Example |
 |---|---|
-| Investigate & create an enterprise plan | `Use evan-plan to inspect this codebase, then ask me whether to run Plan B and create a new worktree branch without modifying source files.` |
-| Run dual-model comparison & merge | `Use evan-plan to list accessible cross-family models for Plan B, let me pick one, merge into PLAN.md, and delete the drafts.` |
-| Execute all stages continuously | `Use evan-build to run all stages from ~/.t3/plans/<owner__repo>/<slug>/PLAN.md continuously through PR-ready closure.` |
-| Pause and report after each stage | `Use evan-build to execute ~/.t3/plans/<owner__repo>/<slug>/PLAN.md, stopping to report after each stage.` |
-| Revise the plan after a blocker or new requirement | `Use evan-plan to revise ~/.t3/plans/<owner__repo>/<slug>/PLAN.md: <blocker or new requirement>; do not touch completed stages, only redo the affected parts.` |
-| Fix PR review comments | `Use evan-build with ~/.t3/plans/<owner__repo>/<slug>/PLAN.md to handle this batch of PR review comments; commit locally only, I will decide on pushing.` |
-| Resume from handoff snapshot | `Use evan-build to check stage states and the handoff snapshot in ~/.t3/plans/<owner__repo>/<slug>/PLAN.md, then continue.` |
+| Investigate without writing | `Use evan-plan to find out why zero values appear blank. Report in chat only; write no files.` |
+| Draft a plan | `Use evan-plan to plan a fix that preserves the existing API. Ask me one question at a time.` |
+| Compare two proposals | `Use evan-plan to list available models for Plan B. Wait for my choice before drafting independently and comparing evidence.` |
+| Run one stage | `Use evan-build to execute stage 2 of the frozen plan. Stop and report after committing locally.` |
+| Run continuously | `Use evan-build to complete all stages of the frozen plan and final checks in one thread. Do not push.` |
+| Revise the plan | `Use evan-plan to add offline acceptance criteria. Preserve completed stages and their commit history.` |
+| Resume work | `Use evan-build to check the worktree, HEAD and handoff snapshot, then resume the next authorized stage.` |
+| Assess PR feedback | `Use evan-build to verify these review comments and propose fixes first. Do not reply or push.` |
 
 ## 3. Installation
 
@@ -121,18 +123,20 @@ cp -R ~/ai-skills/evan-skills/skills/evan-build ~/.agents/skills/
 
 | Skill | Status | Purpose | Typical Triggers | Details |
 |---|---|---|---|---|
-| [`evan-plan`](skills/evan-plan/README.md) | `Stable` | Inspect Git baseline & code entry points, draft a staged `PLAN.md` with concrete acceptance examples, optionally reconcile a cross-model Plan B, and revise it after freezing | `evan-plan`, plan first, staged plan | [Details](skills/evan-plan/README.md) |
-| [`evan-build`](skills/evan-build/README.md) | `Stable` | Implement `FROZEN` plans with a single writing agent, batched verification, OCR review, convention-following commits, authorized per-stage sub-agent handoffs, and PR review-feedback fixes | `evan-build`, execute stage N | [Details](skills/evan-build/README.md) |
+| [`evan-plan`](skills/evan-plan/README.md) | `Stable` | Investigate, draft, freeze or revise a plan | Plan a fix, revise a plan | [Plan template](skills/evan-plan/references/plan-template.md) |
+| [`evan-build`](skills/evan-build/README.md) | `Stable` | Implement authorized stages, verify, review and commit locally | Run stage N, resume work | [Validation and review](skills/evan-build/references/build-checklists.md) |
 
 ## 5. Runtime Dependencies and Environment Adaptation
 
-The core planning, implementation, verification, and Git commit workflows work **out of the box** without specialized IDE tooling. Optional enhancements gracefully degrade when specific tools are not installed:
+You need Git, an agent that can load skill directories and the project's validation tools. The local policy file referenced by the skills, `~/.agents/instructions/CORE.md`, is not bundled. If it is absent, specify a plan path outside the repository and clarify branch, worktree and approval rules. Strictly read-only requests never fetch or write plans or pointers.
 
-| Enhancement | Preferred Tooling | Fallback When Unavailable |
+| Scenario | Requirements | If unavailable |
 |---|---|---|
-| Cross-model `PLAN_B.md` generation | T3 Code orchestration (`orchestrator_capabilities` to list accessible models, user selects, `delegate_task`) | Offers a choice between single-plan mode or generating `HANDOFF_SECOND_OPINION.md` |
-| Pre-commit stage code review | `open-code-review` (`ocr` CLI) | Falls back to `open-code-review-delegate` (host-model review); stops if neither reviewer is available |
-| Cross-stage context-fresh handoff | Explicitly authorized per-stage sub-agent relay (`delegate_task` with `mode: "wait"`, `isolation: "shared"` in the same thread) | Continues in single-thread mode or pauses to report with the 5-line handoff snapshot in `PLAN.md` |
+| Find an existing plan | Supply an absolute path or use the worktree's `evan-plan-ref` pointer | Check the current host's location and ask if ambiguous. Legacy plans need no migration. Missing permissions never imply consent. |
+| Independent Plan B | User approval and a host that can dispatch another model | Choose one proposal or prepare a handoff. Nothing is sent externally by default. |
+| [Stage handoff](skills/evan-build/references/handoff-protocol.md) | Authorization for this stage, exclusive writing in the designated worktree and a way to return results | Automatic single-thread fallback requires an authorized handoff known not to have started, prior permission in the plan, a safe worktree and an authorized parent. Pause if the handoff status is unknown. |
+| [Required OCR](skills/evan-build/references/build-checklists.md) | `open-code-review` with the local `ocr` CLI and a configured model | Try `open-code-review-delegate` if native review is unavailable. It still needs the CLI. Incomplete required coverage blocks completion. |
+| [Final checks and PR feedback](skills/evan-build/references/pr-workflow.md) | Check the target branch, conflicts and required checks. Distinguish local completion from publication. | Report anything unverified. Local CI cannot replace required remote checks. |
 
 ## 6. License
 
