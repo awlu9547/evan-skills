@@ -1,0 +1,18 @@
+{
+  "name": "evan-skills",
+  "displayName": "Evan Skills",
+  "version": "1.0.0",
+  "description": "Evidence-first planning (evan-plan) and stage-verified execution (evan-build) for disciplined AI software engineering.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use evan-plan to investigate the root cause and draft a staged fix plan.",
+    "Use evan-build to execute stage 1 of the frozen plan and stop after local commit.",
+    "Use evan-build to triage PR review comments across 5 dimensions before editing code."
+  ],
+  "author": {
+    "name": "Evan",
+    "url": "https://github.com/awlu9547"
+  },
+  "homepage": "https://github.com/awlu9547/evan-skills",
+  "repository": "https://github.com/awlu9547/evan-skills"
+}

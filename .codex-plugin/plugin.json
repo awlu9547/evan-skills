@@ -1,0 +1,41 @@
+{
+  "name": "evan-skills",
+  "version": "1.0.0",
+  "description": "Evidence-first planning (evan-plan) and stage-verified execution (evan-build) with out-of-repo PLAN.md contracts.",
+  "author": {
+    "name": "Evan",
+    "url": "https://github.com/awlu9547"
+  },
+  "homepage": "https://github.com/awlu9547/evan-skills",
+  "repository": "https://github.com/awlu9547/evan-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "planning",
+    "verification",
+    "code-review",
+    "worktree",
+    "sdlc"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Evan Skills",
+    "shortDescription": "Rigorous planning & stage-gated execution",
+    "longDescription": "Turn ambiguous requests into frozen out-of-repo PLAN.md contracts and verified stage commits with evan-plan and evan-build.",
+    "developerName": "Evan",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use evan-plan to investigate this bug and draft an adaptive fix plan.",
+      "Use evan-build to run the next authorized stage of the frozen plan."
+    ],
+    "websiteURL": "https://github.com/awlu9547/evan-skills",
+    "supportURL": "https://github.com/awlu9547/evan-skills/issues",
+    "brandColor": "#14B8A6",
+    "logo": "./assets/logo.svg"
+  }
+}

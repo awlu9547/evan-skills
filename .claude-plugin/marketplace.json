@@ -1,0 +1,18 @@
+{
+  "name": "evan-skills",
+  "description": "Official plugin marketplace for Evan Skills (evan-plan & evan-build)",
+  "owner": {
+    "name": "Evan"
+  },
+  "plugins": [
+    {
+      "name": "evan-skills",
+      "description": "Evidence-first planning (evan-plan) and stage-verified execution (evan-build) with out-of-repo PLAN.md contracts.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "Evan"
+      }
+    }
+  ]
+}

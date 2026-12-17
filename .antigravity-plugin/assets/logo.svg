@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="24" x2="232" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B0F17"/>
+    </linearGradient>
+    <linearGradient id="planGrad" x1="64" y1="72" x2="184" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="buildGrad" x1="72" y1="128" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="216" height="216" rx="48" fill="url(#bg)" stroke="#283244" stroke-width="4"/>
+  <path d="M72 86C72 78.268 78.268 72 86 72H170C177.732 72 184 78.268 184 86V98C184 105.732 177.732 112 170 112H104L88 124V112H86C78.268 112 72 105.732 72 98V86Z" fill="url(#planGrad)"/>
+  <rect x="72" y="140" width="112" height="44" rx="14" fill="url(#buildGrad)"/>
+  <path d="M108 162L121 174L149 149" stroke="#0B0F17" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -5,7 +5,7 @@ description: 用户要求为现有 Git 项目制定、定稿或修订实施计�
 
 # Evan Plan
 
-交付一份可由 `evan-build` 直接验收的仓库外计划。遵守当前宿主权限及 `~/.agents/instructions/CORE.md`；用户当前指令优先于技能默认值。规划不改业务代码、索引、分支或 worktree，不提交、不推送、不操作 PR。严格只读时不 fetch、不写文件或指针、不启动有写入副作用的操作，只在对话中给出方案。
+交付一份可由 `evan-build` 直接验收的仓库外计划。遵守当前宿主权限、项目既有规范（如 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`）及本机可选全局规则（如存在 `~/.agents/instructions/CORE.md` 则自动继承）；用户当前指令优先于技能默认值。规划不改业务代码、索引、分支或 worktree，不提交、不推送、不操作 PR。严格只读时不 fetch、不写文件或指针、不启动有写入副作用的操作，只在对话中给出方案。
 
 ## 1. 查证与收敛
 
