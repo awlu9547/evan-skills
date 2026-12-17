@@ -10,7 +10,7 @@
     <a href="https://github.com/awlu9547/evan-skills/releases"><img alt="Release" src="https://img.shields.io/github/v/release/awlu9547/evan-skills?style=flat-square&label=release&labelColor=111827&color=2563eb"></a>
     <a href="https://agentskills.io"><img alt="Agent Skills Standard" src="https://img.shields.io/badge/spec-Agent%20Skills-334155?style=flat-square&labelColor=111827"></a>
     <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-334155?style=flat-square&labelColor=111827"></a>
-    <a href="README_ZH.md"><img alt="中文文档" src="https://img.shields.io/badge/docs-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0f172a?style=flat-square&labelColor=111827"></a>
+    <a href="README_ZH.md"><img alt="中文文档" src="https://img.shields.io/badge/docs-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-334155?style=flat-square&labelColor=111827"></a>
   </p>
 
   <p>
