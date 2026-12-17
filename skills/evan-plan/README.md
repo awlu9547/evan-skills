@@ -9,4 +9,4 @@ Plan fixes, features and improvements in an existing Git project. Provide the go
 - Use the [adaptive template](references/plan-template.md) for the baseline, scope, observable acceptance criteria, progress and permissions. Separate stage checkpoints from execution style. Record authorized handoffs, first-stage coverage and fallback policy. Stage count is not a hard threshold.
 - Strictly read-only requests produce a conversational proposal only. When writing is authorized, keep PLAN.md outside the repo. Approval freezes it without authorizing implementation, draft removal or publishing. [Revisions](references/revision-protocol.md) preserve existing history without forced migration.
 
-Use ~/.agents/instructions/CORE.md for host-specific paths and branch rules. If unavailable, verify relevant constraints before acting.
+Works standalone out of the box with safe defaults, respects project rules (`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`), and optionally inherits `~/.agents/instructions/CORE.md` if present.

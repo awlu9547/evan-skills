@@ -9,4 +9,4 @@
 - 用[自适应模板](references/plan-template.md)记录实际基准、范围、可观察验收、进度与权限。先确定逐阶段确认还是连续执行，再决定单线程或接力。选择接力时记录授权阶段、首切和降级选择；阶段数不是硬门槛。
 - 严格只读时只在对话中报告。允许写入时在仓库外形成 PLAN.md；确认后冻结，不自动开工、清理草稿或发布。既有计划按[修订协议](references/revision-protocol.md)保留历史，不强制迁移。
 
-宿主路径和专项分支规则沿用 ~/.agents/instructions/CORE.md。缺少共享规则时先核实影响实际操作的条件，不推断权限。
+开箱即可独立运行，自动遵守项目既有规范（`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`），若本机存在 `~/.agents/instructions/CORE.md` 则自动继承其中的宿主路径与分支特例。
